@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babyro Anniversary ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(to top,#10142d,#402060,#ffb3d9);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.container{
+width:100%;
+max-width:900px;
+padding:20px;
+}
+
+.scene{
+display:none;
+animation:fade 1.2s ease;
+}
+
+.scene.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-size:34px;
+margin-bottom:20px;
+color:#ffd6f5;
+}
+
+p{
+font-size:22px;
+margin-top:20px;
+line-height:1.5;
+}
+
+img{
+width:260px;
+max-width:80%;
+border-radius:22px;
+box-shadow:0 10px 25px rgba(0,0,0,.35);
+animation:float 3s ease-in-out infinite;
+}
+
+.duo{
+display:flex;
+gap:25px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+button{
+margin-top:25px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#ff5fa2;
+color:#fff;
+font-size:18px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Scene 1 -->
+<div class="scene active" id="scene1">
+<h1>I'm Sorry Babyro 😭</h1>
+
+<img src="zen-boy.png" alt="Anime boy apologizing">
+
+<p>Please forgive me...<br>I brought your Kuromi doll too 🖤🎀</p>
+</div>
+
+<!-- Scene 2 -->
+<div class="scene" id="scene2">
+<h1>My Babyro ❤️</h1>
+
+<img src="nez-girl.png" alt="Anime girl smiling">
+
+<p>You were upset... but still the cutest.</p>
+</div>
+
+<!-- Scene 3 -->
+<div class="scene" id="scene3">
+<h1>Happy First Month Anniversary ❤️</h1>
+
+<div class="duo">
+<img src="zen-boy-happy.png" alt="Anime boy happy">
+<img src="nez-girl-happy.png" alt="Anime girl happy">
+</div>
+
+<p>I love you so much Babyro 💖</p>
+</div>
+
+<!-- Scene 4 -->
+<div class="scene" id="scene4">
+<h1>One Month Down...</h1>
+<p>Forever to go with you ✨</p>
+<button onclick="location.reload()">Replay</button>
+</div>
+
+</div>
+
+<script>
+let current=1,total=4;
+
+function nextScene(){
+document.getElementById("scene"+current).classList.remove("active");
+current++;
+if(current<=total){
+document.getElementById("scene"+current).classList.add("active");
+}
+}
+
+setInterval(()=>{
+if(current<total){nextScene();}
+},4500);
+</script>
+
+</body>
+</html>
